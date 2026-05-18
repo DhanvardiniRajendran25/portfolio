@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+/* Map CSS vars into Tailwind utility tokens */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+}
+
+/* ── Light mode (warm cream + amber + rose) ── */
+:root {
+  --background: #FFFBF5;
+  --foreground: #1A0F08;
+  --surface: #FFFFFF;
+  --surface-2: #FEF3E2;
+  --border: #FED7AA;
+  --primary: #D97706;
+  --primary-fg: #FFFFFF;
+  --muted: #FEF3C7;
+  --muted-fg: #78716C;
+  --accent: #E11D48;
+  --accent-fg: #FFFFFF;
+  --orb-1: rgba(245, 158, 11, 0.28);
+  --orb-2: rgba(244, 63, 94, 0.22);
+  --orb-3: rgba(249, 115, 22, 0.22);
+}
+
+/* ── Dark mode (warm black + glowing amber + rose) ── */
+.dark {
+  --background: #0F0905;
+  --foreground: #FEF3C7;
+  --surface: #1A1107;
+  --surface-2: #2A1A0C;
+  --border: #3F2812;
+  --primary: #FBBF24;
+  --primary-fg: #0F0905;
+  --muted: #2A1A0C;
+  --muted-fg: #A8A29E;
+  --accent: #FB7185;
+  --accent-fg: #0F0905;
+  --orb-1: rgba(251, 191, 36, 0.32);
+  --orb-2: rgba(251, 113, 133, 0.26);
+  --orb-3: rgba(251, 146, 60, 0.26);
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient border utility ── */
+.gradient-border {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark .glass {
+  background: rgba(13, 17, 32, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Hide scrollbar ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Section spacing ── */
+.section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@media (min-width: 768px) {
+  .section { padding-top: 7rem; padding-bottom: 7rem; }
+}
+
+/* ── Ambient blob animation ── */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+.animate-blob { animation: blob 18s ease-in-out infinite; }
+.animation-delay-2 { animation-delay: 2s; }
+.animation-delay-4 { animation-delay: 4s; }
+.animation-delay-6 { animation-delay: 6s; }
