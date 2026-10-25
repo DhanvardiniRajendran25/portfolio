@@ -29,11 +29,12 @@ const InstagramIcon = ({ size = 18 }: { size?: number }) => (
 );
 
 const roles = [
-  "Full-Stack Software Engineer",
-  "Java & Spring Boot Engineer",
-  "Backend Engineer",
-  "Microservices Engineer",
-  "AI / Multi-Agent Engineer",
+  "Data Engineer",
+  "Analytics Engineer",
+  "AI Engineer",
+  "Business Intelligence Engineer",
+  "Solutions Engineer",
+  "Data Analyst",
 ];
 
 /* ── Drifting asteroids (irregular rocks, slow parallax) ── */
@@ -466,7 +467,7 @@ export default function Hero() {
             View My Work
           </a>
           <a
-            href={personal.resume}
+            href={personal.resumeDE}
             download
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-surface/50 backdrop-blur-sm text-sm font-medium text-foreground hover:border-primary hover:bg-surface transition-all duration-200"
           >
