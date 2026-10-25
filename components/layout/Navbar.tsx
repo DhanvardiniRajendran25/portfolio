@@ -56,7 +56,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             {/* Resume download */}
             <a
-              href={personal.resumeDE}
+              href={personal.resume}
               download
               className="hidden sm:flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary transition-all duration-200"
             >
@@ -107,7 +107,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href={personal.resumeDE}
+                href={personal.resume}
                 download
                 className="flex items-center gap-2 text-sm py-2 text-primary"
               >

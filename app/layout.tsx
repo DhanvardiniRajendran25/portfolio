@@ -7,14 +7,24 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Dhanvardini Rajendran — Data Engineer & AI Builder",
+  title: "Dhanvardini Rajendran — Full-Stack Software Engineer",
   description:
-    "Portfolio of Dhanvardini Rajendran — Data Engineer with 2.5 years at Optum, AWS certified twice, builder of multi-agent AI systems and cloud-native data pipelines.",
-  keywords: ["Data Engineer", "Analytics Engineer", "AI Engineer", "Snowflake", "LangGraph", "AWS"],
+    "Portfolio of Dhanvardini Rajendran — Full-Stack Software Engineer with nearly 3 years at Optum building Java & Spring Boot microservices, React interfaces, and event-driven systems. AWS certified × 2, builder of multi-agent AI platforms.",
+  keywords: [
+    "Full-Stack Software Engineer",
+    "Java",
+    "Spring Boot",
+    "Microservices",
+    "Backend Engineer",
+    "React",
+    "Kafka",
+    "AI Engineer",
+    "AWS",
+  ],
   openGraph: {
-    title: "Dhanvardini Rajendran — Data Engineer & AI Builder",
+    title: "Dhanvardini Rajendran — Full-Stack Software Engineer",
     description:
-      "Data Engineer with 2.5 years at Optum, 9 LangGraph agents, AWS certified × 2. Graduating Northeastern May 2026.",
+      "Java & Spring Boot microservices, React, Kafka, Docker/Kubernetes CI/CD, and multi-agent AI systems. ~3 years at Optum, AWS certified × 2. Graduating Northeastern May 2026.",
     type: "website",
   },
 };
